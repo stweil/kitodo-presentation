@@ -382,7 +382,7 @@ class Solr implements LoggerAwareInterface
             // Handle special mappings (camelCase → snake_case field name conversions)
             self::$fields['logical_id'] = $solrFields['logicalId'] ?? 'logical_id';
             self::$fields['physical_id'] = $solrFields['physicalId'] ?? 'physical_id';
-            self::$fields['structure_path'] = $solrFields['structurePath'] ?? 'structure_path';
+            self::$fields['structure_path'] = $solrFields['structurePath'] ?? '';
             self::$fields['record_id'] = $solrFields['recordId'] ?? 'record_id';
         }
 

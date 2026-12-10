@@ -918,6 +918,9 @@ class SolrSearch implements \Countable, \Iterator, \ArrayAccess, QueryResultInte
         $joinedCollectionQueryStrings = [];
 
         foreach ($this->collections as $collection) {
+            if (!$collection) {
+                continue;
+            }
             if (!$collection->getIndexSearch()) {
                 $collectionsQueryString .= empty($collectionsQueryString) ? '"' . $collection->getIndexName() . '"' : ' OR "' . $collection->getIndexName() . '"';
                 continue;
